@@ -1,0 +1,26 @@
+services:
+  115hyper:
+    image: ghcr.io/loukyuu1120/115hyper:latest
+    container_name: 115hyper
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      PS_DATA_DIR: /config
+      PS_STRM_ROOT: /strm
+      # 写进 .strm 的播放地址前缀：填播放器和 Emby 都能访问到的「本机 IP:端口」
+      PS_PUBLIC_BASE_URL: http://192.168.1.10:9527
+      # 控制台登录账号与密码（首次登录后请修改）
+      PS_USERNAME: admin
+      PS_PASSWORD: change-me
+      # Emby 302 直连反代端口，设为 0 关闭
+      PS_EMBY_PROXY_PORT: "7259"
+    ports:
+      - "9527:9527"   # 控制台
+      - "7259:7259"   # Emby 反代（客户端连这个端口即可 302 直连播放）
+    volumes:
+      - ./config:/config
+      - ./strm:/strm
+      # 可选：页面「一键更新」和「浏览器模块」一键添加需要
+      # - /var/run/docker.sock:/var/run/docker.sock
+      # 可选：下载器的下载目录（PT 下载完成后整理上传到 115 需要）
+      # - /path/to/downloads:/downloads
