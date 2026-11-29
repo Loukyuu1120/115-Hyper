@@ -32,6 +32,40 @@
 
 3. 浏览器打开 `http://<本机IP>:9527`，按控制台的「上手清单」依次完成：登录 115 账号 → 配置 TMDB → 创建 STRM 同步 → 接入 Emby
 
+## 浏览器模块（可选）
+
+RE0 资源、不太灵滑块验证需要浏览器模块（FlareSolverr + 反检测浏览器，约 1.5 GB），不用这两项可以不装。
+
+- 挂载了 `/var/run/docker.sock`：在「扩展插件 → 扩展插件库 → 浏览器模块」点「一键添加」，自动拉镜像、部署、填好地址
+- 手动部署：
+
+  ```yaml
+  services:
+    flaresolverr:
+      image: ghcr.io/flaresolverr/flaresolverr:latest
+      container_name: 115hyper-flaresolverr
+      restart: unless-stopped
+    115hyper-browser:
+      image: ghcr.io/loukyuu1120/115hyper-browser:latest
+      container_name: 115hyper-browser
+      restart: unless-stopped
+      depends_on: [flaresolverr]
+      shm_size: "1gb"
+      environment:
+        FLARESOLVERR_URL: http://115hyper-flaresolverr:8191/v1
+      ports:
+        - "8099:8099"
+      volumes:
+        - ./browser-data:/data
+  ```
+
+  也可以直接用仓库里的 [`docker-compose.browser.yml`](docker-compose.browser.yml)。启动后在页面填 `http://宿主机IP:8099`。只在内网使用，不要把 8099 暴露到公网。
+
+## 授权激活
+
+首次打开为只读模式（能浏览、播放）。获取授权码后，在右上角头像 → 授权 中填写激活；激活需联网一次，之后断网 15 天内照常使用。
+更换机器请联系作者解绑后重新激活。
+
 ## 更新
 
 - 挂载了 `/var/run/docker.sock` 时：右上角头像 → 检查更新 → 一键更新
