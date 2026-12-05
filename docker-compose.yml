@@ -20,7 +20,7 @@ services:
     volumes:
       - ./config:/config
       - ./strm:/strm
-      # 可选：页面「一键更新」和「浏览器模块」一键添加需要
+      # 可选：页面 Docker 管理功能需要；授予较高宿主机权限，仅在需要时启用
       # - /var/run/docker.sock:/var/run/docker.sock
       # 可选：下载器的下载目录（PT 下载完成后整理上传到 115 需要）
       # - /path/to/downloads:/downloads
