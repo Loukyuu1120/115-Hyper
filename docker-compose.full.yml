@@ -1,0 +1,45 @@
+# 完整部署：主服务 + 共享浏览器，无需叠加其他 Compose 文件。
+# 先修改 PS_PASSWORD、PS_PUBLIC_BASE_URL，并创建 config、strm、browser-data。
+# docker compose -f docker-compose.full.yml up -d
+# 页面共享求解器地址：http://115hyper-browser:5072，检测成功后连接并启用。
+# 浏览器仅在项目网络内开放，不发布宿主机 5072 / 8099 端口。
+services:
+  115hyper:
+    image: ghcr.io/loukyuu1120/115hyper:latest
+    container_name: 115hyper
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      PS_DATA_DIR: /config
+      PS_STRM_ROOT: /strm
+      # 写进 .strm 的播放地址前缀：填播放器和 Emby 都能访问到的「本机 IP:端口」
+      PS_PUBLIC_BASE_URL: http://192.168.1.10:9527
+      # 控制台登录账号与密码（首次登录后请修改）
+      PS_USERNAME: admin
+      PS_PASSWORD: change-me
+      # Emby 302 直连反代端口，设为 0 关闭
+      PS_EMBY_PROXY_PORT: "7259"
+    ports:
+      - "9527:9527"   # 控制台
+      - "7259:7259"   # Emby 反代（客户端连这个端口即可 302 直连播放）
+    volumes:
+      - ./config:/config
+      - ./strm:/strm
+      # 可选：页面 Docker 管理功能需要；授予较高宿主机权限，仅在需要时启用
+      # - /var/run/docker.sock:/var/run/docker.sock
+      # 可选：下载器的下载目录（PT 下载完成后整理上传到 115 需要）
+      # - /path/to/downloads:/downloads
+
+  115hyper-browser:
+    image: ghcr.io/loukyuu1120/115hyper-browser:latest
+    container_name: 115hyper-browser
+    restart: unless-stopped
+    shm_size: "1gb"
+    environment:
+      TZ: Asia/Shanghai
+      # 可选：启用后也要在应用页面填写同一令牌
+      # BRIDGE_TOKEN: replace-with-a-long-random-token
+    expose:
+      - "5072"
+    volumes:
+      - ./browser-data:/data

@@ -72,6 +72,31 @@ docker compose up -d
 
 同一台 NAS 上已有 Emby 时，上游地址应填写宿主机局域网 IP 与 Emby 端口，例如 `http://192.168.1.10:8096`；容器内的 `localhost` 通常指容器自身。
 
+## 一份文件部署主服务与浏览器
+
+希望同时安装共享浏览器时，直接下载 [docker-compose.full.yml](docker-compose.full.yml)。它包含两个服务，不需要与其他 Compose 文件叠加。
+
+先修改文件中的 `PS_PASSWORD` 和 `PS_PUBLIC_BASE_URL`，然后执行：
+
+```bash
+mkdir -p config strm browser-data
+docker compose -f docker-compose.full.yml pull
+docker compose -f docker-compose.full.yml up -d
+```
+
+打开 `http://本机IP:9527`，在共享浏览器求解器配置中填写 **`http://115hyper-browser:5072`**，检测成功后点击连接并启用。两个服务自动加入同一项目网络，浏览器端口不发布到宿主机；原有宿主机 5072 端口可继续供其他求解器使用。主服务仍发布 9527 和 7259。
+
+群晖 Container Manager 创建项目时，使用这份完整文件作为项目 Compose 配置即可。已有同名容器时，在原项目中更新配置，避免另建项目造成容器名或端口冲突。保留原有媒体目录、证书等自定义挂载。
+
+以后继续使用同一个文件更新：
+
+```bash
+docker compose -f docker-compose.full.yml pull
+docker compose -f docker-compose.full.yml up -d
+```
+
+`config`、`strm`、`browser-data` 都是持久化目录，更新时保留。此文件负责部署浏览器容器，应用页面仍需连接并启用求解器。
+
 ## 首次配置
 
 1. **登录并确认授权状态**：查看控制台上手清单和下方授权说明。
