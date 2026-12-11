@@ -6,17 +6,18 @@
 
 1. 下载仓库里的 [docker-compose.yml](https://github.com/Loukyuu1120/115-Hyper/blob/main/docker-compose.yml)，放进一个专用目录。
 2. 修改 `PS_PASSWORD`；把 `PS_PUBLIC_BASE_URL` 改成 Emby 和播放器都能访问的控制台地址，例如 `http://192.168.1.10:9527`。
-3. 在该目录执行：
+3. 先检查 Compose 文件写得对不对（没有输出就是没问题），再启动：
 
 ```bash
 mkdir -p config strm
+docker compose config --quiet
 docker compose pull
 docker compose up -d
 ```
 
 浏览器打开 `http://本机IP:9527`，用户名默认 `admin`，密码为 Compose 里设置的值。
 
-![登录页](/images/login.webp)
+<Shot name="login" alt="登录页" light-only />
 
 ## 主服务 + 浏览器模块（一份文件）
 
@@ -24,6 +25,7 @@ RE0 资源、不太灵人机验证、番号订阅的 LTX 片库验证等功能�
 
 ```bash
 mkdir -p config strm browser-data
+docker compose -f docker-compose.full.yml config --quiet
 docker compose -f docker-compose.full.yml pull
 docker compose -f docker-compose.full.yml up -d
 ```

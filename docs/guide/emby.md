@@ -2,7 +2,7 @@
 
 115Hyper 在 `7259` 端口提供 Emby 反代：客户端连接这个端口，元数据请求转发给 Emby，播放请求 302 到 115 直链，播放器直接从 115 拉流。
 
-![Emby 服务器与反代](/images/media.webp)
+<Shot name="media" alt="Emby 服务器与反代" light-only />
 
 ## 接入步骤
 

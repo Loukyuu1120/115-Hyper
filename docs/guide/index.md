@@ -2,7 +2,7 @@
 
 115Hyper 面向使用 **115 网盘 + Emby** 的家庭媒体库：影片保存在 115，本地只生成 STRM 与媒体信息，Emby 通过 115Hyper 的反代端口 302 直连播放。
 
-![控制台总览](/images/home.webp)
+<Shot name="home" alt="控制台总览" />
 
 ## 工作流程
 

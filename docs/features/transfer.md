@@ -4,19 +4,19 @@
 
 把 115 分享链接转存到自己的目录，可以再创建长期分享，并生成分享通道的 STRM。
 
-![分享转存](/images/share.webp)
+<Shot name="share" alt="分享转存" />
 
 ## ed2k 离线 STRM
 
 粘贴 ed2k 链接即可先生成本地 STRM；首次播放时再按需触发 115 离线下载，或选择立即转存。
 
-![ed2k 离线](/images/ed2k.webp)
+<Shot name="ed2k" alt="ed2k 离线" />
 
 ## 115 跨号秒传
 
 按 Emby 用户映射独立的播放账号。播放时通过 PlaybackInfo 预热，把文件秒传到该用户的账号再出直链，分散单号压力。
 
-![跨号秒传](/images/instant.webp)
+<Shot name="instant" alt="跨号秒传" />
 
 ## 定时清理与签到
 
@@ -27,7 +27,7 @@
 - 清空「最近接收」
 - 115 每日签到：在设定的小时内随机时间给所有账号签到（需要 App 端 Cookie）
 
-![定时清理与签到](/images/maint.webp)
+<Shot name="maint" alt="定时清理与签到" />
 
 ::: danger 回收站清空后无法恢复
 洗版替换、联动删除等进入回收站的文件也会一起被清掉。开启前确认你不需要从回收站找回文件。

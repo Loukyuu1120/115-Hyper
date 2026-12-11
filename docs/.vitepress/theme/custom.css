@@ -1,0 +1,6 @@
+.shot { margin: 16px 0; }
+.shot img { border-radius: 10px; border: 1px solid var(--vp-c-divider); box-shadow: 0 6px 24px rgba(0, 0, 0, .08); }
+.shot figcaption { margin-top: 6px; font-size: 13px; color: var(--vp-c-text-3); text-align: center; }
+.shot-dark { display: none; }
+.dark .shot-light { display: none; }
+.dark .shot-dark { display: block; }

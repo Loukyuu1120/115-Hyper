@@ -2,7 +2,7 @@
 
 「115 账号中枢」统一管理多个 115 账号：扫码或 Cookie 接入，每个账号可以单独决定用途。
 
-![115 账号中枢](/images/accounts.webp)
+<Shot name="accounts" alt="115 账号中枢" />
 
 ## 添加账号
 

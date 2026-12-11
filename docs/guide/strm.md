@@ -2,7 +2,7 @@
 
 「115 STRM 同步」把 115 上的媒体目录映射成本地 STRM 文件。Emby 扫描 STRM 入库，播放时经过 115Hyper 302 到 115 直链，本地不保存视频本体。
 
-![STRM 同步](/images/strm.webp)
+<Shot name="strm" alt="STRM 同步" light-only />
 
 ## 新建同步
 
