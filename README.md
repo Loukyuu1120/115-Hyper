@@ -2,7 +2,7 @@
 <h1 align="center">115Hyper</h1>
 <p align="center"><b>把 115 网盘，接进你的 Emby 媒体库。</b></p>
 <p align="center">发现资源 → 订阅与下载 → 云盘整理 → STRM 入库 → 302 播放</p>
-<p align="center"><a href="#快速部署">开始部署</a> · <a href="#界面预览">界面预览</a> · <a href="#首次配置">首次配置</a> · <a href="https://github.com/Loukyuu1120/115-Hyper/issues">反馈问题</a></p>
+<p align="center"><a href="https://loukyuu1120.github.io/115-Hyper/"><b>📖 在线文档</b></a> · <a href="#快速部署">开始部署</a> · <a href="#界面预览">界面预览</a> · <a href="#首次配置">首次配置</a> · <a href="https://github.com/Loukyuu1120/115-Hyper/issues">反馈问题</a></p>
 
 115Hyper 面向使用 115 网盘与 Emby 的家庭媒体库，把资源发现、云盘管理、STRM 同步和播放反代放在同一个控制台。媒体保留在网盘，本地保存 STRM 与媒体信息；支持 302 直连，也可以按需要选择服务器中转。
 

@@ -1,0 +1,64 @@
+# 安装部署
+
+准备能运行 Linux 容器的 Docker / Docker Compose 环境，并确保 Emby 和播放器都能访问这台机器。
+
+## 只装主服务
+
+1. 下载仓库里的 [docker-compose.yml](https://github.com/Loukyuu1120/115-Hyper/blob/main/docker-compose.yml)，放进一个专用目录。
+2. 修改 `PS_PASSWORD`；把 `PS_PUBLIC_BASE_URL` 改成 Emby 和播放器都能访问的控制台地址，例如 `http://192.168.1.10:9527`。
+3. 在该目录执行：
+
+```bash
+mkdir -p config strm
+docker compose pull
+docker compose up -d
+```
+
+浏览器打开 `http://本机IP:9527`，用户名默认 `admin`，密码为 Compose 里设置的值。
+
+![登录页](/images/login.webp)
+
+## 主服务 + 浏览器模块（一份文件）
+
+RE0 资源、不太灵人机验证、番号订阅的 LTX 片库验证等功能需要共享 Chrome。需要时直接用 [docker-compose.full.yml](https://github.com/Loukyuu1120/115-Hyper/blob/main/docker-compose.full.yml)：
+
+```bash
+mkdir -p config strm browser-data
+docker compose -f docker-compose.full.yml pull
+docker compose -f docker-compose.full.yml up -d
+```
+
+然后到「扩展插件库 → 浏览器模块」点「连接已有求解器」，填 `http://115hyper-browser:5072`，检测成功后启用。也可以挂载 Docker socket 后在页面上一键添加，由 115Hyper 自动部署和更新浏览器容器。
+
+## 端口与目录
+
+| 配置 | 用途 |
+| --- | --- |
+| `9527` | Web 控制台、API、STRM 播放回调 |
+| `7259` | Emby 反代入口，播放器应连接这个端口（或它的外部反代地址） |
+| `./config:/config` | 数据库、账号与插件数据，更新时必须保留 |
+| `./strm:/strm` | 生成的 STRM，需要让 Emby 能读到 |
+| `PS_PUBLIC_BASE_URL` | 写进 STRM 的播放回调地址，通常指向 9527，不是 Emby 的 8096 |
+| `PS_EMBY_PROXY_PORT` | Emby 反代端口，设为 `0` 关闭 |
+| `/var/run/docker.sock`（可选） | 页面一键更新、自动部署浏览器模块需要；权限较高，按需挂载 |
+
+::: warning 同机 Emby 的地址
+Emby 和 115Hyper 在同一台 NAS 上时，上游地址填宿主机局域网 IP，例如 `http://192.168.1.10:8096`。容器里的 `localhost` 指的是容器自己。
+:::
+
+## 群晖 Container Manager
+
+在「Container Manager → 项目 → 新增」里选择存放 Compose 的目录创建项目，之后都从这个项目启动、停止和重建，避免重复创建同名容器。
+
+用群晖自带反向代理提供 HTTPS 时：
+
+| 位置 | 示例 |
+| --- | --- |
+| 来源 | `HTTPS`，域名 `emby.example.com`，端口 `8920` |
+| 目的地 | `HTTP`，主机 `localhost`，端口 `7259` |
+| 自定义标题 | 添加 WebSocket 预设 |
+| 115Hyper 播放器对外地址 | `https://emby.example.com:8920` |
+
+## 授权
+
+首次打开为**只读模式**：可以浏览和播放，不能新建任务、订阅、整理或改设置。获取授权码后在右上角头像 → 授权中激活；激活需要联网一次。

@@ -1,0 +1,39 @@
+---
+layout: home
+hero:
+  name: 115Hyper
+  text: 把 115 网盘接进你的 Emby 媒体库
+  tagline: 发现资源 → 订阅与下载 → 云盘整理 → STRM 入库 → 302 播放，一个控制台打通全流程。
+  image:
+    src: /logo.svg
+    alt: 115Hyper
+  actions:
+    - theme: brand
+      text: 安装部署
+      link: /guide/installation
+    - theme: alt
+      text: 快速了解
+      link: /guide/
+    - theme: alt
+      text: GitHub
+      link: https://github.com/Loukyuu1120/115-Hyper
+features:
+  - title: 不占本地硬盘
+    details: 影片留在 115，本地只放几 KB 的 STRM 和元数据，几十 TB 的片库也能放进一台小 NAS。
+    link: /guide/strm
+  - title: 302 直连播放
+    details: 播放器直接从 115 拉流，NAS 只做调度；需要时可按用户切换到服务器中转。
+    link: /guide/emby
+  - title: 新片自动入库
+    details: 监听 115 生活事件，网盘里有新文件几秒内生成 STRM 并通知 Emby 刷新。
+    link: /guide/strm
+  - title: 云盘智能整理
+    details: TMDB 中文识别、二级分类、洗版替换、垃圾清理，整理前可先预览。
+    link: /features/organize
+  - title: 找片、订阅、追番
+    details: 盘搜与 TG 聚合搜索、按集补缺的资源订阅、PT 订阅、新番放送与追番。
+    link: /features/resources
+  - title: 插件按需启用
+    details: 浏览器模块、PT 签到、天翼云盘、AI 超分等，不用的不占资源。
+    link: /plugins/
+---
