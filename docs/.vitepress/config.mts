@@ -2,7 +2,8 @@ import { defineConfig } from 'vitepress'
 
 const sections = [
   { text: '开始使用', link: '/guide/', activeMatch: '/guide/' },
-  { text: '功能教程', link: '/features/organize', activeMatch: '/features/' },
+  { text: 'AI 助手', link: '/features/ai', activeMatch: '/features/ai' },
+  { text: '功能教程', link: '/features/organize', activeMatch: '/features/(?!ai)' },
   { text: '插件', link: '/plugins/', activeMatch: '/plugins/' },
   { text: '常见问题', link: '/faq/', activeMatch: '/faq/' },
 ]
@@ -10,7 +11,7 @@ const sections = [
 export default defineConfig({
   lang: 'zh-CN',
   title: '115Hyper',
-  description: '115Hyper 使用文档：Docker 部署、115 账号、STRM 同步、云盘整理、Emby 302 播放、资源订阅与插件。',
+  description: '115Hyper 使用文档：Docker 部署、115 账号、STRM 同步、云盘整理、Emby 302 播放、资源订阅、AI 助手与插件。',
   base: '/115-Hyper/',
   cleanUrls: true,
   lastUpdated: true,
@@ -35,6 +36,7 @@ export default defineConfig({
       {
         text: '功能教程',
         items: [
+          { text: '✦ AI 助手', link: '/features/ai' },
           { text: '云盘整理', link: '/features/organize' },
           { text: '找资源与订阅', link: '/features/resources' },
           { text: '下载与追番', link: '/features/downloads' },
