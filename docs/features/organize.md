@@ -40,11 +40,13 @@
 
 | 分组 | 变量 |
 | --- | --- |
-| 基本信息 | `title` 标题、`en_title` 原名 / 英文名、`year` 年份、`tmdbid` TMDB ID、`category` 二级分类 |
+| 基本信息 | `title` 标题、`en_title` 原名 / 英文名、`year` 年份、`tmdbid` TMDB ID、`first_letter` 拼音首字母（钢铁侠 → G，Iron Man → I）、`category` 二级分类 |
 | 季与集（剧集） | `season` 季（两位）、`episode` 集（两位）、`season_episode` 如 S01E02、`part` 分段 |
-| 资源信息 | `videoFormat` 分辨率、`videoCodec` 视频编码、`audioCodec` 音频编码、`effect` HDR / DV、`edition` 如 WEB-DL、`webSource` 流媒体平台、`releaseGroup` 制作组 |
-| 文件 | `fileExt` 扩展名（含点） |
-| 音乐 | `artist`、`album_artist`、`album`、`title`、`year`、`track`、`disc_number`、`total_discs`、`genre`、`fileExt` |
+| 资源信息 | `videoFormat` 分辨率、`videoCodec` 视频编码、`audioCodec` 音频编码、`effect` HDR / DV、`edition` 如 WEB-DL、`resourceType` 资源质量、`webSource` 流媒体平台、`releaseGroup` 制作组 |
+| 文件 | `original_name` 原始文件名、`fileExt` 扩展名（含点） |
+| 音乐 | `artist`、`album_artist`、`album`、`title`、`year`、`track`、`disc_number`、`total_discs`、`genre`、`first_letter`（艺术家拼音首字母）、`fileExt` |
+
+**自定义正则**：任何变量后面都可以接 `regex('正则')`，取第一个括号匹配到的内容，匹配不到就是空的，放进可选块里会整段省略。例如从原始文件名里取 `[2024]` 里的年份：`{% if original_name|regex('\[(\d{4})\]') %} {{original_name|regex('\[(\d{4})\]')}}{% endif %}`。第二个参数可以指定第几个括号，`0` 表示整个匹配。正则写错时，下方预览会直接提示。
 :::
 
 18+ 目录的命名模板用单花括号：`{number}` 番号、`{category}` 分类、`{prefix}` 番号字母部分、`{suffix}` -C 中字 / -U 破解 / -cd2 分段，同样可以从「＋ 插入变量」里选。
