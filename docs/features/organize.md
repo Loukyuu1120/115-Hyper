@@ -31,6 +31,24 @@
 剧集：{{title}}{% if year %} ({{year}}){% endif %}/Season {{season}}/{{title}} - {{season_episode}}{{fileExt}}
 ```
 
+不用记变量名：每个命名框右上角都有「＋ 插入变量」，点开按「基本信息 / 季与集 / 资源信息 / 文件」分组列出所有变量和示例值，点一下就插到光标处。
+
+::: v-pre
+- 勾选「作为可选块插入」时，插入的是 `{% if 变量 %}{{变量}}{% endif %}`，这个文件取不到这个值（比如没有制作组、没有 HDR）就整段省略，不会留下空括号或多余的横杠。
+- 不勾选时插入的是 `{{变量}}`，适合标题、年份这种一定有的值。
+- 需要在变量前后加括号或连接符时，把它们写进可选块里，例如 `{% if videoFormat %} - {{videoFormat}}{% endif %}`。
+
+| 分组 | 变量 |
+| --- | --- |
+| 基本信息 | `title` 标题、`en_title` 原名 / 英文名、`year` 年份、`tmdbid` TMDB ID、`category` 二级分类 |
+| 季与集（剧集） | `season` 季（两位）、`episode` 集（两位）、`season_episode` 如 S01E02、`part` 分段 |
+| 资源信息 | `videoFormat` 分辨率、`videoCodec` 视频编码、`audioCodec` 音频编码、`effect` HDR / DV、`edition` 如 WEB-DL、`webSource` 流媒体平台、`releaseGroup` 制作组 |
+| 文件 | `fileExt` 扩展名（含点） |
+| 音乐 | `artist`、`album_artist`、`album`、`title`、`year`、`track`、`disc_number`、`total_discs`、`genre`、`fileExt` |
+:::
+
+18+ 目录的命名模板用单花括号：`{number}` 番号、`{category}` 分类、`{prefix}` 番号字母部分、`{suffix}` -C 中字 / -U 破解 / -cd2 分段，同样可以从「＋ 插入变量」里选。
+
 ## 识别规则与二级分类
 
 - 识别基于 TMDB 中文数据，支持自定义识别词（替换 / 屏蔽 / 集数偏移）。

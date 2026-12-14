@@ -22,7 +22,7 @@
 
 ## 快速部署
 
-下载 [docker-compose.yml](docker-compose.yml)，改好 `PS_PASSWORD` 和 `PS_PUBLIC_BASE_URL`（Emby 和播放器能访问的控制台地址，如 `http://192.168.1.10:9527`），然后：
+下载 [docker-compose.yml](docker-compose.yml)，改好 `PS_PASSWORD`，然后：
 
 ```bash
 mkdir -p config strm

@@ -5,7 +5,7 @@
 ## 只装主服务
 
 1. 下载仓库里的 [docker-compose.yml](https://github.com/Loukyuu1120/115-Hyper/blob/main/docker-compose.yml)，放进一个专用目录。
-2. 修改 `PS_PASSWORD`；把 `PS_PUBLIC_BASE_URL` 改成 Emby 和播放器都能访问的控制台地址，例如 `http://192.168.1.10:9527`。
+2. 修改 `PS_PASSWORD`。播放地址和 Emby 反代端口不在这里配，启动后到页面「系统服务设置」里填。
 3. 先检查 Compose 文件写得对不对（没有输出就是没问题），再启动：
 
 ```bash
@@ -15,7 +15,7 @@ docker compose pull
 docker compose up -d
 ```
 
-浏览器打开 `http://本机IP:9527`，用户名默认 `admin`，密码为 Compose 里设置的值。
+浏览器打开 `http://本机IP:9527`，用户名默认 `admin`，密码为 Compose 里设置的值。登录后先到「系统服务设置」把「STRM 播放外部基地址」改成 Emby 和播放器都能访问的控制台地址，例如 `http://192.168.1.10:9527`。
 
 <Shot name="login" alt="登录页" light-only />
 
@@ -40,8 +40,6 @@ docker compose -f docker-compose.full.yml up -d
 | `7259` | Emby 反代入口，播放器应连接这个端口（或它的外部反代地址） |
 | `./config:/config` | 数据库、账号与插件数据，更新时必须保留 |
 | `./strm:/strm` | 生成的 STRM，需要让 Emby 能读到 |
-| `PS_PUBLIC_BASE_URL` | 写进 STRM 的播放回调地址，通常指向 9527，不是 Emby 的 8096 |
-| `PS_EMBY_PROXY_PORT` | Emby 反代端口，设为 `0` 关闭 |
 | `/var/run/docker.sock`（可选） | 页面一键更新、自动部署浏览器模块需要；权限较高，按需挂载 |
 
 ::: warning 同机 Emby 的地址
