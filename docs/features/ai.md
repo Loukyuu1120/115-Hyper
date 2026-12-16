@@ -50,9 +50,11 @@ curl -H "Authorization: Bearer 你的密钥" http://NAS_IP:9527/api/assistant/ca
 
 | 接口 | 用途 |
 | --- | --- |
-| `GET /api/assistant/catalog` | 全部接口的目录，给对方 AI 先读 |
+| `GET /api/assistant/guide.md` | 给 AI 读的完整使用说明（鉴权、调用规则、常用流程、全部接口），可以直接当提示词 |
+| `GET /api/assistant/catalog` | 全部接口的目录（JSON），已安装插件的接口在 `plugin_routes` 里 |
 | `/api/...` | 直接调用对应功能（请求头也可以用 `X-API-Key: 密钥`） |
 | `POST /api/assistant/chat` | 用一句话交给本站助手去做（需要开启智能助手） |
+| `/api/plugins/<插件>/proxy/api/...` | 调用插件自己的功能，比如移动云盘的链库、CAS、整理；插件要先在运行中 |
 
 ::: warning 密钥等同管理员权限
 拿到密钥就能操作你的 115 和订阅，只给信任的工具。授权、账号安全、备份恢复、程序更新、系统设置和密钥管理不能通过对外 API 调用。
