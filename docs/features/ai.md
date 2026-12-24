@@ -40,9 +40,35 @@ AI 不只在聊天框里，还接进了几条自动化流程：
 在聊天软件里，下载、订阅、整理、STRM 同步这类会改动东西的操作，助手会先说明要做什么，等你回复「确认」才执行，回复「取消」就放弃。
 :::
 
-## 对外 API
+## 给其他 AI 用：MCP 与对外 API
 
-想让其他 AI 工具或脚本来操作 115Hyper，在「系统服务设置 → 智能助手」最下面的「对外 API」生成密钥（只显示一次，可随时重新生成或关闭）：
+想让 Claude、Cursor 等 AI 工具或自己的脚本来操作 115Hyper，在「系统服务设置 → 智能助手」最下面的「对外 API / MCP」生成密钥。密钥只显示一次，可以随时重新生成或关闭，MCP 和 API 用同一个。
+
+### MCP（推荐给 AI 客户端）
+
+连上后 AI 会自动拿到工具清单（搜资源、订阅、看下载、整理、刮削等），直接说话就能操作。页面上可以一键复制填好密钥的配置，适用于 Cursor、Cherry Studio、Claude Code 等支持远程 MCP 的客户端：
+
+```json
+{
+  "mcpServers": {
+    "115hyper": {
+      "type": "http",
+      "url": "http://NAS_IP:9527/api/mcp",
+      "headers": { "Authorization": "Bearer 你的密钥" }
+    }
+  }
+}
+```
+
+Claude Code 也可以用命令添加：
+
+```bash
+claude mcp add --transport http 115hyper http://NAS_IP:9527/api/mcp --header "Authorization: Bearer 你的密钥"
+```
+
+Claude Desktop 的配置文件不支持带密钥的远程地址，不能这样连。
+
+### 对外 API
 
 ```bash
 curl -H "Authorization: Bearer 你的密钥" http://NAS_IP:9527/api/assistant/catalog
@@ -74,7 +100,7 @@ curl -H "Authorization: Bearer 你的密钥" http://NAS_IP:9527/api/assistant/ca
 | 单次最多工具调用轮数 | 一次提问里助手最多连续调用几次功能 |
 | 每天最多请求模型几次 | 控制费用，0 为不限；旁边显示今天已用次数 |
 | 补充指令 | 写进你的偏好，例如「下载优先选 2160p HDR，有中字的优先；默认使用 qBittorrent」 |
-| 隐藏悬浮入口 | 不显示右下角按钮，仍可按 `Ctrl/⌘ + J` 唤出 |
+| 隐藏悬浮入口 | 不显示右下角按钮（按钮也可以拖到别的位置），仍可按 `Ctrl/⌘ + J` 唤出 |
 
 ::: tip 想完全本地运行
 选「Ollama（本地）」并填本机或局域网的 Ollama 地址即可，API 密钥可留空。模型需要支持工具调用。

@@ -11,7 +11,7 @@ const sections = [
 export default defineConfig({
   lang: 'zh-CN',
   title: '115Hyper',
-  description: '115Hyper 使用文档：Docker 部署、115 账号、STRM 同步、云盘整理、Emby 302 播放、资源订阅、AI 助手与插件。',
+  description: '115Hyper 使用文档：Docker 部署、115 账号、STRM 同步、云盘整理、Emby 302 播放、HyperStage 放映台、资源订阅、AI 助手与插件。',
   base: '/115-Hyper/',
   cleanUrls: true,
   lastUpdated: true,
@@ -41,6 +41,8 @@ export default defineConfig({
           { text: '找资源与订阅', link: '/features/resources' },
           { text: '下载与追番', link: '/features/downloads' },
           { text: '转存、离线与秒传', link: '/features/transfer' },
+          { text: 'HyperStage 放映台', link: '/features/stage' },
+          { text: 'WebDAV 与音乐服务', link: '/features/gateway' },
           { text: '推送、联动与运维', link: '/features/automation' },
         ],
       },

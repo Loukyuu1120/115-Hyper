@@ -21,6 +21,10 @@ docker compose -f docker-compose.full.yml pull
 docker compose -f docker-compose.full.yml up -d
 ```
 
+::: tip 新增端口要自己加
+更新镜像不会改你的 Compose 文件。要用后来新增的功能，比如 [放映台](../features/stage) 的 `8098` 端口，需要自己在 `ports` 里补上，再运行 `docker compose up -d`。
+:::
+
 内置插件随镜像更新，升级后自动替换程序与界面文件，插件的配置和记录会保留。
 
 ## 备份
