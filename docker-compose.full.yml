@@ -1,18 +1,18 @@
 # 完整部署：主服务 + 共享浏览器，无需叠加其他 Compose 文件。
 # 先修改 PS_PASSWORD，并创建 config、strm、browser-data；播放地址启动后在页面「系统服务设置」里填。
 # docker compose -f docker-compose.full.yml up -d
-# 页面共享求解器地址：http://115hyper-browser:5072，检测成功后连接并启用。
+# 浏览器模块会自动接入；没接上时在页面填 http://115hyper-browser:5072，检测成功后启用。
 # 浏览器仅在项目网络内开放，不发布宿主机 5072 / 8099 端口。
 services:
   115hyper:
-    image: ghcr.io/loukyuu1120/115hyper:latest
+    image: loukyuu1120/115hyper:latest
     container_name: 115hyper
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
       PS_DATA_DIR: /config
       PS_STRM_ROOT: /strm
-      # 控制台登录账号与密码（首次登录后请修改）
+      # 控制台登录账号与密码：启动前改掉密码；以后也可以在页面「系统服务设置」里改
       PS_USERNAME: admin
       PS_PASSWORD: change-me
     ports:
@@ -28,7 +28,7 @@ services:
       # - /path/to/downloads:/downloads
 
   115hyper-browser:
-    image: ghcr.io/loukyuu1120/115hyper-browser:latest
+    image: loukyuu1120/115hyper-browser:latest
     container_name: 115hyper-browser
     restart: unless-stopped
     shm_size: "1gb"

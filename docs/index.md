@@ -32,7 +32,7 @@ features:
     details: 播放器直接从 115 拉流，NAS 只做调度；需要时可按用户切换到服务器中转。
     link: /guide/emby
   - title: HyperStage 放映台
-    details: 自带的 Emby 协议服务端。不装 Emby，也能用 Infuse、VidHub 或浏览器直接看，播放同样直连 115。
+    details: 自带的 Emby 协议服务端。不装 Emby，也能用 Infuse、VidHub 或浏览器直接看，播放同样直连 115；已有 Emby 的媒体库可以直接导入。
     link: /features/stage
   - title: 新片自动入库
     details: 监听 115 生活事件，网盘里有新文件几秒内生成 STRM 并通知 Emby 刷新。
@@ -47,6 +47,6 @@ features:
     details: 网盘目录用 WebDAV 挂给播放器，115 上的音乐用 Subsonic 客户端听，都不占本机带宽。
     link: /features/gateway
   - title: 插件按需启用
-    details: 浏览器模块、PT 签到、天翼云盘、移动云盘、PikPak、AI 超分等，不用的不占资源。
+    details: 浏览器模块、短剧中心、PT 签到、天翼云盘、移动云盘、PikPak、AI 超分等，不用的不占资源。
     link: /plugins/
 ---

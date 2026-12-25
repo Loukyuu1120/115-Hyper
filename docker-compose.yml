@@ -1,13 +1,13 @@
 services:
   115hyper:
-    image: ghcr.io/loukyuu1120/115hyper:latest
+    image: loukyuu1120/115hyper:latest
     container_name: 115hyper
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
       PS_DATA_DIR: /config
       PS_STRM_ROOT: /strm
-      # 控制台登录账号与密码（首次登录后请修改）
+      # 控制台登录账号与密码：启动前改掉密码；以后也可以在页面「系统服务设置」里改
       PS_USERNAME: admin
       PS_PASSWORD: change-me
     ports:

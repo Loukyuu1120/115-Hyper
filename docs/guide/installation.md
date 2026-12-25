@@ -15,13 +15,27 @@ docker compose pull
 docker compose up -d
 ```
 
-用 NAS 的局域网 IP 打开 `http://本机IP:9527`，用户名默认 `admin`，密码为 Compose 里设置的值。不要用 `localhost` 打开：播放地址默认就取你打开控制台的地址，Emby 和电视也要能访问它。登录后会进入新手向导，见 [首次配置](./first-run)。
+用 NAS 的局域网 IP 打开 `http://本机IP:9527`，用户名默认 `admin`，密码为 Compose 里设置的值，以后可以在页面里改，见 [修改登录账号密码](./first-run#修改登录账号密码)。不要用 `localhost` 打开：播放地址默认就取你打开控制台的地址，Emby 和电视也要能访问它。登录后会进入新手向导，见 [首次配置](./first-run)。
 
 <Shot name="login" alt="登录页" light-only />
 
+## 镜像地址
+
+镜像默认从 Docker Hub 拉取，支持 `amd64` 和 `arm64`：
+
+| 镜像 | Docker Hub（默认） | GHCR（备用） |
+| --- | --- | --- |
+| 主服务 | `loukyuu1120/115hyper` | `ghcr.io/loukyuu1120/115hyper` |
+| 浏览器模块（可选） | `loukyuu1120/115hyper-browser` | `ghcr.io/loukyuu1120/115hyper-browser` |
+
+- 两边的镜像内容相同，拉不动时换另一边即可。
+- `latest` 是最新正式版。想固定主服务的版本，把 `latest` 换成版本号，例如 `loukyuu1120/115hyper:2.1.6`（前面不带 `v`）。
+
+以前用 `ghcr.io` 部署的，见 [换成 Docker Hub 镜像](./upgrade#换成-docker-hub-镜像)。
+
 ## 主服务 + 浏览器模块（一份文件）
 
-RE0 资源、不太灵人机验证、番号订阅的 LTX 片库验证等功能需要共享 Chrome。需要时直接用 [docker-compose.full.yml](https://github.com/Loukyuu1120/115-Hyper/blob/main/docker-compose.full.yml)：
+RE0 资源、不太灵人机验证、番号订阅的 LTX 片库验证等功能需要浏览器模块。需要时直接用 [docker-compose.full.yml](https://github.com/Loukyuu1120/115-Hyper/blob/main/docker-compose.full.yml)：
 
 ```bash
 mkdir -p config strm browser-data
@@ -30,7 +44,9 @@ docker compose -f docker-compose.full.yml pull
 docker compose -f docker-compose.full.yml up -d
 ```
 
-然后到「扩展插件库 → 浏览器模块」点「连接已有求解器」，填 `http://115hyper-browser:5072`，检测成功后启用。也可以挂载 Docker socket 后在页面上一键添加，由 115Hyper 自动部署和更新浏览器容器。
+两个容器在同一个 Compose 里，启动后会自动接入，不用填地址。没接上时，到「扩展插件库 → 浏览器模块」点「手动部署」，填 `http://115hyper-browser:5072` 连接。
+
+也可以不用这份文件，挂载 Docker socket 后在页面上「一键添加」，由 115Hyper 自动部署和更新浏览器容器。
 
 ## 端口与目录
 

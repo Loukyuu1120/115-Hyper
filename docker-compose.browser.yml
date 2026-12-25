@@ -1,9 +1,9 @@
 # 与主文件合并使用：
 # docker compose -f docker-compose.yml -f docker-compose.browser.yml up -d
-# 连接地址：http://115hyper-browser:5072（同项目网络）
+# 同项目网络里会自动接入；没接上时在页面填 http://115hyper-browser:5072
 services:
   115hyper-browser:
-    image: ghcr.io/loukyuu1120/115hyper-browser:latest
+    image: loukyuu1120/115hyper-browser:latest
     container_name: 115hyper-browser
     restart: unless-stopped
     shm_size: "1gb"
