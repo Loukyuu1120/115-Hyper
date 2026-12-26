@@ -2,7 +2,7 @@
 <h1 align="center">115Hyper</h1>
 <p align="center"><b>把 115 网盘，接进你的 Emby 媒体库。</b></p>
 <p align="center">发现资源 → 订阅与下载 → 云盘整理 → STRM 入库 → 302 播放</p>
-<p align="center"><a href="https://loukyuu1120.github.io/115-Hyper/"><b>📖 在线文档</b></a> · <a href="https://loukyuu1120.github.io/115-Hyper/guide/installation">安装部署</a> · <a href="https://github.com/Loukyuu1120/115-Hyper/issues">反馈问题</a></p>
+<p align="center"><a href="https://loukyuu1120.github.io/115-Hyper/"><b>📖 在线文档</b></a> · <a href="https://loukyuu1120.github.io/115-Hyper/guide/installation">安装部署</a> · <a href="https://afdian.com/item/6750e3e2ebb611f19e26525400c8052f">爱发电购买授权</a> · <a href="https://github.com/Loukyuu1120/115-Hyper/issues">反馈问题</a></p>
 
 影片留在 115，本地只放 STRM 和媒体信息；Emby 通过 115Hyper 302 直连播放，不吃 NAS 上行带宽。找片、订阅、下载、整理、入库、播放和 AI 助手都在同一个控制台里。
 
@@ -41,7 +41,7 @@ docker compose up -d
 
 ## 授权
 
-首次打开为只读模式（能浏览、播放），激活后才能添加 115 账号。获取授权码后，在右上角头像 → 授权中激活；激活需联网一次，之后断网 15 天内照常使用。更换机器请联系作者解绑。
+首次打开为只读模式（能浏览、播放），激活后才能添加 115 账号。授权在 [爱发电](https://afdian.com/item/6750e3e2ebb611f19e26525400c8052f) 购买，一次性买断；付款后复制爱发电订单号，在新手向导第 1 步或右上角头像 → 授权里粘贴激活。激活需联网一次，之后断网 15 天内照常使用。更换机器请联系作者解绑。
 
 ## 反馈
 

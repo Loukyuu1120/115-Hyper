@@ -6,6 +6,7 @@ const sections = [
   { text: '功能教程', link: '/features/organize', activeMatch: '/features/(?!ai)' },
   { text: '插件', link: '/plugins/', activeMatch: '/plugins/' },
   { text: '常见问题', link: '/faq/', activeMatch: '/faq/' },
+  { text: '购买授权', link: 'https://afdian.com/item/6750e3e2ebb611f19e26525400c8052f' },
 ]
 
 export default defineConfig({
