@@ -9,12 +9,30 @@ const sections = [
   { text: '购买授权', link: 'https://afdian.com/item/6750e3e2ebb611f19e26525400c8052f' },
 ]
 
+const siteUrl = 'https://loukyuu1120.github.io/115-Hyper/'
+
 export default defineConfig({
   lang: 'zh-CN',
   title: '115Hyper',
   description: '115Hyper 使用文档：Docker 部署、115 账号、STRM 同步、云盘整理、Emby 302 播放、HyperStage 放映台、资源订阅、AI 助手与插件。',
   base: '/115-Hyper/',
   cleanUrls: true,
+  sitemap: { hostname: siteUrl },
+  transformHead({ pageData }) {
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const url = new URL(path, siteUrl).href
+    const title = pageData.title ? pageData.title + ' | 115Hyper' : '115Hyper'
+    const description = pageData.description || '115Hyper：115 网盘媒体库管理、Emby 302 直连播放、STRM 自动入库与云盘整理。'
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:site_name', content: '115Hyper' }],
+      ['meta', { property: 'og:locale', content: 'zh_CN' }],
+      ['meta', { property: 'og:type', content: 'website' }],
+    ]
+  },
   lastUpdated: true,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/115-Hyper/logo.svg' }]],
   themeConfig: {
