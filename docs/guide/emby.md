@@ -75,3 +75,17 @@
 
 对外只开放反代端口，不要把 Emby 自己的 `8096` 端口映射到公网：漏洞拦截管不到直接访问 Emby 的请求。同时建议把 Emby 升级到 4.10.3 以上。
 :::
+
+## Trakt integration privacy policy
+
+115Hyper uses Trakt but is not endorsed or certified by Trakt.
+
+### Data exchanged
+
+When you link Trakt using a device code, your self-hosted 115Hyper server requests authorization from Trakt. For watch history sync, the server sends media identifiers, episode information where applicable, and viewing timestamps to Trakt. HyperStage may also send an IMDb identifier to Trakt to retrieve ratings. The server can request ratings without linking a personal Trakt account.
+
+### Storage and controls
+
+Your 115Hyper instance stores application credentials in its configuration and access and refresh tokens in its database. Tokens are kept until replaced or disconnected. Local viewing records and backups follow the retention settings of your instance. Only connect an instance whose administrator you trust. Disconnecting Trakt in 115Hyper removes the local authorization token record. Application credentials are separate and can be cleared in the configuration. You can also revoke access through Trakt. Disconnecting does not erase history already sent to Trakt or local viewing records.
+
+Contact your instance administrator to request removal of local records or backups. Manage history stored by Trakt through your Trakt account. For software questions, use the [115Hyper project](https://github.com/Loukyuu1120/115-Hyper). Do not post credentials or private viewing records in public issues.
