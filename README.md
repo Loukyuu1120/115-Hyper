@@ -50,3 +50,9 @@ docker compose up -d
 镜像默认从 Docker Hub 拉取，支持 amd64 和 arm64：[`loukyuu1120/115hyper`](https://hub.docker.com/r/loukyuu1120/115hyper)、[`loukyuu1120/115hyper-browser`](https://hub.docker.com/r/loukyuu1120/115hyper-browser)。拉不动时可以换成 `ghcr.io/loukyuu1120/...` 的同名镜像，内容一样。
 
 请仅处理有权访问的内容，并遵守 115 网盘及各资源平台的使用条款。
+
+## Trakt
+
+115Hyper uses Trakt but is not endorsed or certified by Trakt.
+
+[Trakt integration privacy policy](docs/guide/emby.md#trakt-integration-privacy-policy)
